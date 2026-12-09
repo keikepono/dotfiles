@@ -22,13 +22,22 @@ return {
     "nvim-treesitter/nvim-treesitter",
     opts = function(_, opts)
       opts.ensure_installed = opts.ensure_installed or {}
-      vim.list_extend(opts.ensure_installed, { "markdown", "markdown_inline", "json", "xml" })
+      vim.list_extend(opts.ensure_installed, { "markdown", "markdown_inline", "json", "xml", "lua" })
     end,
   },
 
   {
     "MeanderingProgrammer/render-markdown.nvim",
     ft = { "markdown" },
+    opts = {},
+  },
+
+  {
+    "danymat/neogen",
+    cmd = "Neogen",
+    keys = {
+      { "<leader>cg", function() require("neogen").generate() end, desc = "Neogen generate doc" },
+    },
     opts = {},
   },
 
